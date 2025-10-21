@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rubik's Cube Solver</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Rubik's Cube Solver</h1>
+    </div>
+
+    <div class="main-content">
+      <div class="cube-container">
+        <div id="cubeCanvas"></div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <h3>Controls</h3>
+          <button class="btn scramble" onclick="scrambleCube()">Scramble</button>
+          <button class="btn solve" onclick="solveCube()"> Solve</button>
+          <button class="btn" onclick="resetCube()">Reset</button>
+        </div>
+
+        <div class="control-group">
+          <h3> Moves</h3>
+          <button class="btn" onclick="makeMove('R')">R</button>
+                    <button class="btn" onclick="makeMove(`R'`)">R'</button>
+          <button class="btn" onclick="makeMove('L')">L</button>
+                    <button class="btn" onclick="makeMove(`L'`)">L'</button>
+          <button class="btn" onclick="makeMove('U')">U</button>
+                    <button class="btn" onclick="makeMove(`U'`)">U'</button>
+          <button class="btn" onclick="makeMove('D')">D</button>
+                    <button class="btn" onclick="makeMove(`D'`)">D'</button>
+          <button class="btn" onclick="makeMove('F')">F</button>
+                    <button class="btn" onclick="makeMove(`F'`)">F'</button>
+          <button class="btn" onclick="makeMove('B')">B</button>
+                    <button class="btn" onclick="makeMove(`B'`)">B'</button>
+        </div>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Solving cube...</p>
+        </div>
+
+        <div class="moves-display">
+          <h4>Solution</h4>
+          <div class="move-sequence" id="moveSequence">Ready to solve!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card"><div class="stat-value" id="moveCount">0</div><div class="stat-label">Moves Made</div></div>
+      <div class="stat-card"><div class="stat-value" id="solveTime">0ms</div><div class="stat-label">Solve Time</div></div>
+      <div class="stat-card"><div class="stat-value" id="efficiency">100%</div><div class="stat-label">Efficiency</div></div>
+      <div class="stat-card"><div class="stat-value" id="cubeState">Solved</div><div class="stat-label">Cube State</div></div>
+    </div>
+  </div>
+
+  <script src="js/cube.js"></script>
+  <script src="js/moves.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
